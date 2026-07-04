@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lugano Ras Sudr | AUG Developments</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        /* أنيميشن اختفاء الشاشة السوداء عند الدخول */
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* تأثير أنيميشن التمرير والظهور التدريجي للعناصر */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+
+    <div id="loader" class="fixed inset-0 bg-black z-50 transition-opacity duration-1000"></div>
+
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-2xl font-black text-blue-900 tracking-tight">AUG</span>
+                <span class="text-[10px] text-amber-800 font-bold tracking-widest -mt-1 uppercase">Developments</span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 space-x-reverse text-sm font-semibold text-slate-600">
+                <a href="#register-section" class="hover:text-blue-900 transition-colors">الحجز والتسجيل</a>
+                <a href="#features" class="hover:text-blue-900 transition-colors"> المميزات </a>
+                <a href="#faq" class="hover:text-blue-900 transition-colors">الأسئلة الشائعة </a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <span class="hidden sm:block text-blue-900 font-bold text-sm">19808</span>
+                <a href="#register-section" class="bg-blue-900 text-white px-5 py-2 rounded-xl font-medium hover:bg-amber-800 transition-all text-sm shadow-sm">احجز الآن</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="register-section" class="container mx-auto px-4 md:px-8 pt-8 pb-12">
+        <div class="relative bg-cover bg-center rounded-3xl overflow-hidden shadow-2xl min-h-[550px] flex items-center" 
+             style="background-image: url('ChatGPT Image Jun 24, 2026, 01_18_11 PM.png');">
+            
+            <div class="absolute inset-0 bg-blue-950/50 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-l from-blue-950/80 via-blue-950/20 to-transparent"></div>
+
+            <div class="relative z-10 w-full px-6 md:px-12 py-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+                
+                <div class="text-white text-center lg:text-right max-w-lg">
+                    <h1 class="text-5xl md:text-7xl font-serif mb-2 drop-shadow-md">Lugano</h1>
+                    <p class="text-lg md:text-xl tracking-widest uppercase font-light mb-6 opacity-90">Ras Sudr</p>
+                    <h2 class="text-2xl md:text-4xl font-bold leading-tight mb-6 drop-shadow-sm">
+                        Own your chalet now <br class="hidden md:block"> in Ras Sudr
+                    </h2>
+                    <div class="inline-block bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-4">
+                        <p class="text-xs uppercase tracking-wider mb-1 opacity-80">أسعار تبدأ من</p>
+                        <p class="text-3xl font-black text-amber-400">2,990,000 <span class="text-lg font-normal text-white">ج.م</span></p>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-[400px] bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8 rounded-2xl shadow-xl text-white">
+                    <h3 class="text-xl font-bold text-center mb-1">سجل بياناتك للحجز</h3>
+                    <p class="text-xs text-white/75 text-center mb-6">سيتواصل معك مستشارنا العقاري فوراً</p>
+                    
+                    <form id="leadForm" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <input type="text" required placeholder="الاسم بالكامل" class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-white/60 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                        <div>
+                            <input type="tel" required placeholder="رقم الواتساب" class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-right text-white placeholder-white/60 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                        <div class="relative">
+                            <select required class="w-full bg-blue-950/60 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 appearance-none cursor-pointer transition">
+                                <option value="" disabled selected hidden>ما الغرض من الشراء؟</option>
+                                <option value="vacation" class="text-slate-900">سكن سياحي وعطلات</option>
+                                <option value="investment" class="text-slate-900">استثمار عقاري</option>
+                            </select>
+                            <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-white/60 text-xs">▼</div>
+                        </div>
+                        <div class="relative">
+                            <select required class="w-full bg-blue-950/60 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 appearance-none cursor-pointer transition">
+                                <option value="" disabled selected hidden>ما الميزانية المناسبة لك?</option>
+                                <option value="b1" class="text-slate-900">من 2.99 مليون إلى 4 مليون ج.م</option>
+                                <option value="b2" class="text-slate-900">من 4 مليون إلى 6 مليون ج.م</option>
+                                <option value="b3" class="text-slate-900">أكثر من 6 مليون ج.م</option>
+                            </select>
+                            <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-white/60 text-xs">▼</div>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20 hover:scale-[1.01]">
+                            تأكيد البيانات
+                        </button>
+                    </form>
+
+                    <div id="successMessage" class="hidden text-center py-6">
+                        <div class="w-12 h-12 bg-white text-amber-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">✓</div>
+                        <h4 class="text-lg font-bold">تم استلام طلبك بنجاح!</h4>
+                        <p class="text-xs text-white/80 mt-1">فريق مبيعات AOG Developments سيتواصل معك عبر الواتساب قريباً.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="bg-white border-y border-gray-100 py-16 reveal">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-black text-blue-950 mb-3">مميزات قرية لوجانو رأس سدر</h2>
+                <p class="text-slate-500 text-sm">استمتع بـ طقس مثالي وشواطئ رملية ساحرة صُممت لراحتك ورفاهية عائلتك.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-1/2 space-y-4">
+                    <div class="bg-gray-50 border border-gray-100 p-6 rounded-2xl hover:border-amber-700/30 transition shadow-sm">
+                        <h3 class="text-lg font-bold text-blue-950 mb-2">🏖️ شاطئ رملي ممهد بالكامل</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">استمتع بمياه البحر الأحمر الفيروزية الصافية والرمال الناعمة الآمنة تماماً للأطفال.</p>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-100 p-6 rounded-2xl hover:border-amber-700/30 transition shadow-sm">
+                        <h3 class="text-lg font-bold text-blue-950 mb-2">🏊 حمامات سباحة ولاجونز كبرى</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">توزيع ذكي لحمامات السباحة والمسطحات المائية أمام جميع الوحدات والشاليهات مباشرة.</p>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-100 p-6 rounded-2xl hover:border-amber-700/30 transition shadow-sm">
+                        <h3 class="text-lg font-bold text-blue-950 mb-2">🔒 خدمات أمنية وتجارية متكاملة</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">منطقة مطاعم وكافيهات، هايبر ماركت، مع نظام حراسة وكاميرات مراقبة على مدار اليوم.</p>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2 flex justify-center">
+                    <div class="relative max-w-sm rounded-3xl overflow-hidden shadow-xl border-4 border-white">
+                        <img src="ChatGPT Image Jun 24, 2026, 01_19_44 PM.png" alt="Lugano Ras Sudr Preview" class="w-full object-cover h-[450px]">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="container mx-auto px-4 md:px-8 py-16 reveal" x-data="{ active: null }">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-3xl font-black text-blue-950 mb-2">الأسئلة الشائعة</h2>
+            <p class="text-slate-500 text-sm">كل ما تود معرفته عن قرية لوجانو رأس سدر.</p>
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-3">
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                <button @click="active = active === 1 ? null : 1" class="w-full px-6 py-4 text-right font-bold text-blue-950 flex justify-between items-center hover:bg-slate-50 transition">
+                    <span>كم يبتعد مشروع لوجانو رأس سدر عن القاهرة؟</span>
+                    <span class="text-amber-800 text-xs transition-transform duration-300" :class="active === 1 ? 'rotate-180' : ''">▼</span>
+                </button>
+                <div x-show="active === 1" x-collapse class="px-6 pb-4 text-slate-600 text-sm leading-relaxed pt-2 border-t border-gray-50 bg-slate-50/50">
+                    يمتاز المشروع بموقع استثنائي ساحر وقريب جداً، حيث يستغرق الطريق حوالي 90 دقيقة فقط من القاهرة عبر الطرق الجديدة المباشرة، مما يجعله ملاذك المثالي لعطلات نهاية الأسبوع طوال العام.
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                <button @click="active = active === 2 ? null : 2" class="w-full px-6 py-4 text-right font-bold text-blue-950 flex justify-between items-center hover:bg-slate-50 transition">
+                    <span>هل يمكنني معاينة المشروع على أرض الواقع؟</span>
+                    <span class="text-amber-800 text-xs transition-transform duration-300" :class="active === 2 ? 'rotate-180' : ''">▼</span>
+                </button>
+                <div x-show="active === 2" x-collapse class="px-6 pb-4 text-slate-600 text-sm leading-relaxed pt-2 border-t border-gray-50 bg-slate-50/50">
+                    بكل تأكيد! بمجرد ترك بياناتك الاستدلالية بالأعلى، يتواصل معك أحد مسؤولي الاستشارات العقارية لتنسيق وحجز موعد رحلة المعاينة الميدانية لموقع القرية لرؤية شاطئنا الساحر على الطبيعة.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-blue-950 text-slate-400 py-6 text-center text-xs border-t border-blue-900">
+        <p>© 2026 مشروع لوجانو رأس سدر. مطور بواسطة <span class="text-white font-bold">AOG Developments</span>.</p>
+    </footer>
+
+    <script>
+        // 1. إخفاء شاشة السواد التام تدريجياً فور تحميل الموقع
+        window.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+            }, 600); 
+        });
+
+        // 2. أنيميشن الـ Reveal التلقائي عند النزول (Scroll Animation) للحاجة اللي مش متحملة
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // تشغيل الأنيميشن مرة واحدة فقط سلاسة الأداء
+                }
+            });
+        }, {
+            threshold: 0.15 // يبدأ الأنيميشن أول ما يظهر 15% من السيكشن في الشاشة
+        });
+
+        revealElements.forEach(element => {
+            revealOnScroll.observe(element);
+        });
+
+        // 3. معالجة إرسال الفورم التفاعلية وحفظ البيانات
+        function handleFormSubmit(event) {
+            event.preventDefault(); 
+            const form = document.getElementById('leadForm');
+            
+            // --- السحر كله هنا: جلب البيانات من الحقول ---
+            const inputs = form.querySelectorAll('input, select');
+            
+            const newLead = {
+                name: inputs[0].value,
+                phone: inputs[1].value,
+                // السطرين الجايين عشان ناخد النص العربي من القائمة المنسدلة مش القيمة الانجليزي
+                purpose: inputs[2].options[inputs[2].selectedIndex].text,
+                budget: inputs[3].options[inputs[3].selectedIndex].text,
+                date: new Date().toLocaleDateString('ar-EG') // تسجيل تاريخ اليوم
+            };
+
+            // حفظ البيانات في الـ Local Storage
+            const existingLeads = JSON.parse(localStorage.getItem('luganoLeads')) || [];
+            existingLeads.push(newLead);
+            localStorage.setItem('luganoLeads', JSON.stringify(existingLeads));
+            // ----------------------------------------------
+
+            // إخفاء الفورم وإظهار رسالة النجاح
+            form.style.display = 'none';
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
